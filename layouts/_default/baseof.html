@@ -2,11 +2,13 @@
 <html lang="en" data-theme="light">
 
 <head>
+    {{- $seoTitle := .Title -}}
+    {{- if .IsHome }}{{ $seoTitle = .Title }}{{ else if .Params.seoTitle }}{{ $seoTitle = printf "%s | %s" .Params.seoTitle .Site.Title }}{{ else if in .Title .Site.Title }}{{ $seoTitle = .Title }}{{ else if le (len .Title) 50 }}{{ $seoTitle = printf "%s | %s" .Title .Site.Title }}{{ end -}}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- Title & Canonical -->
-    <title>{{ if .IsHome }}{{ .Title }}{{ else }}{{ if in .Title .Site.Title }}{{ .Title }}{{ else }}{{ .Title }} — {{ .Site.Title }}{{ end }}{{ end }}</title>
+    <title>{{ $seoTitle }}</title>
     <link rel="canonical" href="{{ .Permalink }}">
 
     <!-- Robots & Crawler Directives -->
@@ -96,31 +98,10 @@
 
     {{ with .Site.Params.googleAdsense }}
     <!-- Google AdSense Verification & Auto-Ads -->
+    <meta name="google-adsense-account" content="{{ . }}">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ . }}" crossorigin="anonymous"></script>
     {{ end }}
-    {{ with .Site.Params.googleTagManager }}
-    <!-- Google Tag Manager / Analytics -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id={{ . }}"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      {{ with $.Site.Params.googleAnalytics }}
-      gtag('config', '{{ . }}');
-      {{ end }}
-    </script>
-    {{ else }}
-    {{ with .Site.Params.googleAnalytics }}
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id={{ . }}"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', '{{ . }}');
-    </script>
-    {{ end }}
-    {{ end }}
+    {{ partial "analytics.html" . }}
 
     {{ if .IsHome }}
     <!-- Preload Hero First-Frame Poster for Instant Paint -->
@@ -242,10 +223,6 @@
 </head>
 
 <body class="bg-[#F8F9FA] dark:bg-[#0A0E27] text-gray-900 dark:text-[#E5E7EB] font-sans antialiased selection:bg-primary/30 selection:text-primary">
-    {{ with .Site.Params.googleTagManager }}
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ . }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    {{ end }}
     {{ partial "header.html" . }}
 
     <main class="{{ if .IsHome }}min-h-screen{{ else }}pt-20 md:pt-24 min-h-screen{{ end }}">

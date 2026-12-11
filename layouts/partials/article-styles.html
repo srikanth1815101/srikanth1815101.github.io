@@ -1,0 +1,368 @@
+{{/* Copied from blog.csrgo.com layouts/_default/single.html so articles look identical across CSRGO sites. */}}
+<!-- Animations -->
+<style>
+@keyframes fadeInUp { 0% { opacity: 0; transform: translateY(40px); } 100% { opacity: 1; transform: translateY(0); } }
+.animate-fade-in-up { animation: fadeInUp 1s cubic-bezier(.39,.575,.565,1.000) both; }
+@keyframes zoomIn { 0% { opacity: 0; transform: scale(0.96); } 100% { opacity: 1; transform: scale(1); } }
+.animate-zoom-in { animation: zoomIn 1.2s cubic-bezier(.39,.575,.565,1.000) both; }
+@keyframes gradientSheen { 0%{background-position:0% 50%;} 100%{background-position:100% 50%;} }
+.animate-gradient-sheen { background-size:200% 200%; animation:gradientSheen 4s linear infinite alternate; }
+@keyframes hueRotate { 0%{filter:hue-rotate(0deg);} 100%{filter:hue-rotate(360deg);} }
+.animate-hue-rotate { animation:hueRotate 12s linear infinite; }
+@media (max-width: 640px) {
+  .fixed.top-6.left-4 { top: 1rem; left: 0.5rem; }
+}
+
+/* Responsive code block fix for mobile */
+.prose pre, .prose pre code {
+  white-space: pre;
+  overflow-x: auto;
+  max-width: 100%;
+  display: block;
+  word-break: normal;
+  -webkit-overflow-scrolling: touch;
+}
+</style>
+<style>
+/* Headings */
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-top: 2.2rem;
+  margin-bottom: 1.1rem;
+  line-height: 1.18;
+}
+.prose h1 { font-size: 2.5rem; }
+.prose h2 { font-size: 2rem; border-bottom: none; padding-bottom: 0; }
+.prose h3 { font-size: 1.5rem; }
+.prose h4 { font-size: 1.2rem; }
+.prose h5, .prose h6 { font-size: 1.05rem; }
+.dark .prose h2 { border-bottom: none; }
+
+/* Paragraphs */
+.prose p {
+  font-size: 1.08rem;
+  color: #22223b;
+  margin-bottom: 1.3rem;
+  line-height: 1.8;
+}
+.dark .prose p { color: #e0e6ed; }
+
+/* Markdown Content Tables (excluding code block line number tables) */
+.prose table:not(.lntable) {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2rem 0;
+  font-size: 1.02rem;
+  background: #f9fafb;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  box-shadow: 0 2px 8px 0 rgba(60,60,60,0.04);
+}
+.prose table:not(.lntable) thead {
+  background: #f3e8ff;
+}
+.prose table:not(.lntable) th, .prose table:not(.lntable) td {
+  padding: 0.75em 1em;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+.prose table:not(.lntable) th {
+  font-weight: 700;
+  color: #a21caf;
+  background: #f3e8ff;
+}
+.dark .prose table:not(.lntable) { background: #18192b; }
+.dark .prose table:not(.lntable) th { color: #f472b6; background: #23244a; }
+.dark .prose table:not(.lntable) td { border-bottom: 1px solid #23244a; }
+
+/* Blockquotes */
+.prose blockquote {
+  border-left: 4px solid #2563eb;
+  background: #f0f9ff;
+  color: #374151;
+  padding: 1.1em 1.5em;
+  margin: 2rem 0;
+  font-style: italic;
+  border-radius: 0.5em;
+  font-size: 1.08rem;
+  box-shadow: 0 2px 8px 0 rgba(60,60,60,0.04);
+}
+.dark .prose blockquote {
+  background: #23244a;
+  color: #e0e6ed;
+  border-left: 4px solid #818cf8;
+}
+
+/* Inline Code (only when not inside pre) */
+.prose :not(pre) > code {
+  background: #f3f4f6;
+  color: #be185d;
+  padding: 0.18em 0.4em;
+  border-radius: 0.3em;
+  font-size: 0.95em;
+  font-family: 'JetBrains Mono', monospace;
+}
+.dark .prose :not(pre) > code {
+  background: #23244a;
+  color: #f472b6;
+}
+
+/* Unified Syntax Highlighted Code Blocks */
+.highlight {
+  margin: 2rem 0;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: #18192b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.25);
+}
+.dark .highlight {
+  background: #10111a;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.highlight .chroma {
+  background: transparent !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+/* Reset Hugo line numbers table */
+.highlight table.lntable,
+.prose table.lntable {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-collapse: collapse !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  display: table !important;
+}
+
+.highlight td.lntd,
+.prose td.lntd {
+  padding: 0 !important;
+  border: none !important;
+  vertical-align: top !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Reset pre inside highlight table */
+.highlight pre,
+.highlight .chroma pre,
+.prose .highlight pre,
+.prose .lntd pre {
+  margin: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 0.94rem !important;
+  line-height: 1.6 !important;
+}
+
+/* Gutter: Line Numbers Column */
+.highlight td.lntd:first-child,
+.prose td.lntd:first-child {
+  width: 1% !important;
+  white-space: nowrap !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.1) !important;
+  background: rgba(0, 0, 0, 0.25) !important;
+}
+.dark .highlight td.lntd:first-child,
+.dark .prose td.lntd:first-child {
+  background: rgba(0, 0, 0, 0.35) !important;
+}
+
+.highlight td.lntd:first-child pre,
+.prose td.lntd:first-child pre {
+  padding: 1rem 0.85rem 1rem 1rem !important;
+  text-align: right !important;
+  color: #64748b !important;
+}
+
+/* Code Content Column */
+.highlight td.lntd:last-child,
+.prose td.lntd:last-child {
+  width: 99% !important;
+}
+
+.highlight td.lntd:last-child pre,
+.prose td.lntd:last-child pre {
+  padding: 1rem 1.25rem !important;
+  overflow-x: auto !important;
+  white-space: pre !important;
+  color: #f3f4f6 !important;
+}
+
+/* Standalone pre without table */
+.prose > pre,
+.highlight > pre {
+  background: #18192b;
+  color: #f3f4f6;
+  padding: 1.1rem 1.25rem;
+  border-radius: 0.75rem;
+  margin: 2rem 0;
+  overflow-x: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.dark .prose > pre,
+.dark .highlight > pre {
+  background: #10111a;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Images */
+.prose img {
+  display: block;
+  margin: 2rem auto;
+  max-width: 100%;
+  border-radius: 0.7em;
+  box-shadow: 0 2px 8px 0 rgba(60,60,60,0.08);
+}
+
+/* Links */
+.prose a {
+  color: #2563eb;
+  text-decoration: none;
+  transition: color 0.15s;
+  font-weight: 500;
+}
+.prose a:hover {
+  color: #a21caf;
+  text-decoration: underline;
+}
+.dark .prose a {
+  color: #818cf8;
+}
+.dark .prose a:hover {
+  color: #f472b6;
+  text-decoration: underline;
+}
+
+/* Horizontal Rule */
+.prose hr {
+  border: none;
+  border-top: 2px dashed #a21caf;
+  margin: 2.5rem 0;
+}
+.dark .prose hr {
+  border-top: 2px dashed #818cf8;
+}
+
+/* Callouts/Alerts */
+.prose .callout {
+  border-left: 5px solid #f59e42;
+  background: #fff7ed;
+  color: #7c4700;
+  padding: 1em 1.5em;
+  margin: 2rem 0;
+  border-radius: 0.5em;
+  font-size: 1.05rem;
+  box-shadow: 0 2px 8px 0 rgba(60,60,60,0.04);
+  position: relative;
+}
+.prose .callout::before {
+  content: '💡';
+  position: absolute;
+  left: -2.2em;
+  top: 0.7em;
+  font-size: 1.5em;
+}
+.dark .prose .callout {
+  background: #23244a;
+  color: #fbbf24;
+  border-left: 5px solid #fbbf24;
+}
+
+/* Footnotes */
+.prose sup.footnote-ref {
+  font-size: 0.85em;
+  color: #a21caf;
+  margin-left: 0.1em;
+}
+.prose .footnotes {
+  font-size: 0.98em;
+  color: #6b7280;
+  border-top: 1px solid #e5e7eb;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+}
+.dark .prose .footnotes {
+  color: #a5b4fc;
+  border-top: 1px solid #23244a;
+}
+
+/* Task Lists */
+.prose input[type="checkbox"] {
+  accent-color: #a21caf;
+  margin-right: 0.5em;
+  width: 1.1em;
+  height: 1.1em;
+}
+
+/* Responsive Tweaks */
+@media (max-width: 640px) {
+  .prose h1 { font-size: 2rem; }
+  .prose h2 { font-size: 1.4rem; }
+  .prose h3 { font-size: 1.15rem; }
+  .prose h4, .prose h5, .prose h6 { font-size: 1rem; }
+  .prose p, .prose ul li, .prose ol li, .prose blockquote, .prose table, .prose th, .prose td {
+    font-size: 0.99rem;
+  }
+  .prose img {
+    margin: 1.2rem auto;
+  }
+  .prose pre {
+    font-size: 0.97rem;
+    padding: 0.7em 0.5em;
+  }
+  .prose .callout {
+    font-size: 0.97rem;
+    padding: 0.7em 1em;
+  }
+}
+</style>
+<style>
+/* Ordered list: default numbers, no color or bold */
+.prose ol, .prose ol ol, .prose ul ol {
+  list-style-type: decimal;
+}
+.prose ol li::marker {
+  color: inherit;
+  font-weight: normal;
+}
+
+/* Unordered list: green dot bullet */
+.prose ul, .prose ul ul, .prose ol ul {
+  list-style-type: disc;
+}
+.prose ul li::marker {
+  color: #22c55e;
+  font-size: 1.2em;
+}
+
+/* List spacing and alignment */
+.prose ul, .prose ol {
+  margin: 1.3rem 0 1.3rem 1.5rem;
+  padding-left: 1.2rem;
+  list-style-position: outside;
+}
+.prose ul li, .prose ol li {
+  margin-bottom: 0.5rem;
+  font-size: 1.05rem;
+  padding-left: 0;
+}
+</style>

@@ -1,0 +1,15 @@
+{{- /* Article card, styled like the post cards on blog.csrgo.com. Context: an article page. */ -}}
+<a href="{{ .RelPermalink }}" class="block group post-card bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden border border-gray-200 dark:border-gray-700 text-left">
+  <article class="flex flex-col h-full">
+    {{ partial "article-cover.html" (dict "page" . "class" "aspect-video") }}
+    <div class="p-6 flex flex-col flex-1">
+      <div class="flex items-center text-sm text-gray-500 dark:text-gray-400 mb-3">
+        <i data-lucide="tag" class="w-4 h-4 mr-1"></i>{{ .Params.category | default "Article" }}
+        <span class="mx-2">•</span><i data-lucide="clock" class="w-4 h-4 mr-1"></i>{{ .ReadingTime }} min read
+      </div>
+      <h3 class="font-display text-lg font-semibold text-gray-900 dark:text-white mb-3 line-clamp-2 transition-colors group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:via-fuchsia-500 group-hover:to-pink-500 group-hover:bg-clip-text group-hover:text-transparent">{{ .Title }}</h3>
+      <p class="text-gray-600 dark:text-gray-300 mb-4 line-clamp-3">{{ .Description | default (.Summary | plainify | truncate 140) }}</p>
+      <span class="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-blue-600 dark:text-blue-400">Read article <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i></span>
+    </div>
+  </article>
+</a>

@@ -1,5 +1,6 @@
 ---
 title: "About CSRGO"
+seoTitle: "About CSRGO: Free Dev Tools, DSA Practice and Tech Blog"
 description: "CSRGO is your single door to an evolving ecosystem of specialized tools, interactive computer science practice, and engineering articles."
 date: 2026-11-06
 layout: "about"

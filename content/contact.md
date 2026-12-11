@@ -1,5 +1,6 @@
 ---
 title: "Contact CSRGO"
+seoTitle: "Contact CSRGO: Feedback, Support and Collaboration"
 description: "Get in touch with the CSRGO team for feedback, collaborations, or platform suggestions."
 date: 2026-11-06
 layout: "contact"

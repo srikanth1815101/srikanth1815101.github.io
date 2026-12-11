@@ -1,0 +1,19 @@
+{{- /* Related CSRGO articles shown under a homepage section.
+       Usage: partial "section-articles.html" (dict "area" "dsa" "title" "..." "accent" "text-blue-600 dark:text-blue-400") */ -}}
+{{- $pages := where (where site.RegularPages "Section" "articles") "Params.area" .area -}}
+{{- with $pages -}}
+<div class="mt-20 sm:mt-24">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+    <div>
+      <div class="text-xs font-mono font-bold uppercase tracking-wider {{ $.accent }} mb-2">Articles</div>
+      <h3 class="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white tracking-tight">{{ $.title }}</h3>
+    </div>
+    <a href="/articles/#{{ $.area }}" class="inline-flex items-center gap-1.5 text-sm font-bold {{ $.accent }} hover:underline shrink-0">
+      View all {{ len . }} articles <i data-lucide="arrow-right" class="w-4 h-4"></i>
+    </a>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    {{ range first 3 .ByWeight }}{{ partial "article-card.html" . }}{{ end }}
+  </div>
+</div>
+{{- end -}}

@@ -1,0 +1,40 @@
+{{ define "main" }}
+<section class="py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Page Header (same style as blog.csrgo.com/posts) -->
+    <header class="text-center mb-12">
+      <h1 class="text-4xl font-bold mb-2 bg-gradient-to-r from-blue-600 via-fuchsia-500 to-pink-500 bg-clip-text text-transparent inline-block">{{ .Title }}</h1>
+      <div class="mx-auto w-24 h-1 bg-gradient-to-r from-blue-600 via-fuchsia-500 to-pink-500 rounded-full mb-4"></div>
+      <div class="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed space-y-3 [&_a]:text-blue-600 dark:[&_a]:text-blue-400 [&_a]:font-medium">{{ .Content }}</div>
+      <div class="flex flex-wrap justify-center gap-3 mt-8">
+        <a href="#dsa" class="px-4 py-2 rounded-full text-sm font-semibold bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">DSA &amp; Interview Prep</a>
+        <a href="#tools" class="px-4 py-2 rounded-full text-sm font-semibold bg-purple-50 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800">Tools &amp; Web</a>
+        <a href="https://blog.csrgo.com/posts/" class="px-4 py-2 rounded-full text-sm font-semibold bg-cyan-50 dark:bg-cyan-900/30 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800">AI &amp; Tech Blog ↗</a>
+      </div>
+    </header>
+
+    {{ $groups := slice
+        (dict "area" "dsa" "title" "DSA & Interview Preparation" "text" "How to get the most out of CSRGO DSA, and the concepts behind every problem on it." "accent" "text-blue-600 dark:text-blue-400" "link" "https://dsa.csrgo.com/" "linkText" "Open CSRGO DSA")
+        (dict "area" "tools" "title" "Tools & Web Fundamentals" "text" "Getting the most from CSRGO Tools, and the web concepts the tools are built on." "accent" "text-purple-600 dark:text-purple-400" "link" "https://tools.csrgo.com/" "linkText" "Open CSRGO Tools")
+    }}
+    {{ range $groups }}
+    {{ $g := . }}
+    {{ $pages := where (where site.RegularPages "Section" "articles") "Params.area" .area }}
+    {{ with $pages }}
+    <section id="{{ $g.area }}" class="mb-16 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8 border-b border-gray-200 dark:border-gray-700 pb-4">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">{{ $g.title }}</h2>
+          <p class="text-gray-600 dark:text-gray-400 mt-1">{{ $g.text }}</p>
+        </div>
+        <a href="{{ $g.link }}" class="inline-flex items-center gap-1.5 text-sm font-bold {{ $g.accent }} hover:underline shrink-0">{{ $g.linkText }} <i data-lucide="external-link" class="w-4 h-4"></i></a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {{ range .ByWeight }}{{ partial "article-card.html" . }}{{ end }}
+      </div>
+    </section>
+    {{ end }}
+    {{ end }}
+  </div>
+</section>
+{{ end }}

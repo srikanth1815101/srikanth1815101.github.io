@@ -1,0 +1,91 @@
+{{- /* Latest posts from blog.csrgo.com, shown under the homepage Blog section.
+       1. At build time: read the blog's JSON feed (params.blogFeed), falling back to its RSS feed,
+          so the cards are in the HTML for visitors and search engines.
+       2. In the browser: re-fetch the JSON feed and redraw the cards, so new posts appear
+          even before csrgo.com is rebuilt. */ -}}
+{{- $posts := slice -}}
+{{- with try (resources.GetRemote site.Params.blogFeed) -}}
+  {{- with .Value -}}
+    {{- $data := . | transform.Unmarshal -}}
+    {{- with $data.posts }}{{ $posts = first 3 . }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $posts -}}
+  {{- with try (resources.GetRemote site.Params.blogRSS) -}}
+    {{- with .Value -}}
+      {{- $rss := . | transform.Unmarshal -}}
+      {{- range first 3 $rss.channel.item -}}
+        {{- $d := time.AsTime .pubDate -}}
+        {{- $posts = $posts | append (dict "title" .title "url" .link "description" (.description | plainify | htmlUnescape | truncate 160) "image" "" "dateDisplay" ($d.Format "Jan 2, 2006") "date" ($d.Format "2006-01-02") "readingTime" "") -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+<div class="mt-20 sm:mt-24">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+    <div>
+      <div class="text-xs font-mono font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400 mb-2">Latest from the blog</div>
+      <h3 class="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white tracking-tight">Fresh on blog.csrgo.com</h3>
+    </div>
+    <a href="https://blog.csrgo.com/posts/" class="inline-flex items-center gap-1.5 text-sm font-bold text-cyan-600 dark:text-cyan-400 hover:underline shrink-0">
+      View all posts <i data-lucide="arrow-right" class="w-4 h-4"></i>
+    </a>
+  </div>
+  <div id="blog-feed" class="grid grid-cols-1 md:grid-cols-3 gap-8" data-feed="{{ site.Params.blogFeed }}">
+    {{- range $posts }}
+    <a href="{{ .url }}" class="block group post-card bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden border border-gray-200 dark:border-gray-700 text-left">
+      <article class="flex flex-col h-full">
+        {{- if .image }}
+        <div class="aspect-video overflow-hidden bg-gray-100 dark:bg-gray-900">
+          <img src="{{ .image }}" alt="{{ .title }}" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+        </div>
+        {{- else }}
+        <div class="aspect-video bg-gradient-to-br from-cyan-500 via-blue-600 to-indigo-600 flex items-center justify-center text-white"><i data-lucide="newspaper" class="w-10 h-10"></i></div>
+        {{- end }}
+        <div class="p-6 flex flex-col flex-1">
+          <div class="flex items-center text-sm text-gray-500 dark:text-gray-400 mb-3">
+            <i data-lucide="calendar" class="w-4 h-4 mr-1"></i><time datetime="{{ .date }}">{{ .dateDisplay }}</time>
+            {{- with .readingTime }}<span class="mx-2">•</span><i data-lucide="clock" class="w-4 h-4 mr-1"></i>{{ . }} min read{{ end }}
+          </div>
+          <h3 class="font-display text-lg font-semibold text-gray-900 dark:text-white mb-3 line-clamp-2 transition-colors group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:via-fuchsia-500 group-hover:to-pink-500 group-hover:bg-clip-text group-hover:text-transparent">{{ .title }}</h3>
+          <p class="text-gray-600 dark:text-gray-300 mb-4 line-clamp-3">{{ .description }}</p>
+          <span class="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-cyan-600 dark:text-cyan-400">Read on the blog <i data-lucide="arrow-up-right" class="w-4 h-4"></i></span>
+        </div>
+      </article>
+    </a>
+    {{- else }}
+    <a href="https://blog.csrgo.com/posts/" class="md:col-span-3 block text-center p-10 rounded-xl border border-dashed border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:border-cyan-500">Browse the latest articles on blog.csrgo.com →</a>
+    {{- end }}
+  </div>
+</div>
+<script>
+(function () {
+  var box = document.getElementById('blog-feed');
+  if (!box || !window.fetch) return;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function safeUrl(u) { return /^https?:\/\//i.test(u || '') ? u : ''; }
+  fetch(box.getAttribute('data-feed'), { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (data) {
+      var posts = (data && data.posts || []).filter(function (p) { return safeUrl(p.url); }).slice(0, 3);
+      if (!posts.length) return;
+      box.innerHTML = posts.map(function (p) {
+        var img = safeUrl(p.image);
+        var cover = img
+          ? '<div class="aspect-video overflow-hidden bg-gray-100 dark:bg-gray-900"><img src="' + esc(img) + '" alt="' + esc(p.title) + '" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>'
+          : '<div class="aspect-video bg-gradient-to-br from-cyan-500 via-blue-600 to-indigo-600 flex items-center justify-center text-white"><i data-lucide="newspaper" class="w-10 h-10"></i></div>';
+        var rt = p.readingTime ? '<span class="mx-2">•</span><i data-lucide="clock" class="w-4 h-4 mr-1"></i>' + esc(p.readingTime) + ' min read' : '';
+        return '<a href="' + esc(safeUrl(p.url)) + '" class="block group post-card bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden border border-gray-200 dark:border-gray-700 text-left">'
+          + '<article class="flex flex-col h-full">' + cover
+          + '<div class="p-6 flex flex-col flex-1">'
+          + '<div class="flex items-center text-sm text-gray-500 dark:text-gray-400 mb-3"><i data-lucide="calendar" class="w-4 h-4 mr-1"></i><time datetime="' + esc(p.date) + '">' + esc(p.dateDisplay) + '</time>' + rt + '</div>'
+          + '<h3 class="font-display text-lg font-semibold text-gray-900 dark:text-white mb-3 line-clamp-2 transition-colors group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:via-fuchsia-500 group-hover:to-pink-500 group-hover:bg-clip-text group-hover:text-transparent">' + esc(p.title) + '</h3>'
+          + '<p class="text-gray-600 dark:text-gray-300 mb-4 line-clamp-3">' + esc(p.description) + '</p>'
+          + '<span class="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-cyan-600 dark:text-cyan-400">Read on the blog <i data-lucide="arrow-up-right" class="w-4 h-4"></i></span>'
+          + '</div></article></a>';
+      }).join('');
+      if (window.lucide) window.lucide.createIcons();
+    })
+    .catch(function () { /* keep the build-time cards */ });
+})();
+</script>

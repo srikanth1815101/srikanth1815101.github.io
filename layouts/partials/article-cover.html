@@ -1,0 +1,23 @@
+{{- /* Illustrated cover for an article (no photo needed). Usage: partial "article-cover.html" (dict "page" . "class" "aspect-video") */ -}}
+{{- $p := .page -}}
+{{- with $p.Params.thumbnail }}
+<div class="overflow-hidden bg-gray-900 {{ $.class }}">
+  <img src="{{ . | relURL }}" alt="{{ $p.Title }}" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+</div>
+{{- else -}}
+{{- $grad := "from-slate-600 via-indigo-600 to-blue-500" -}}
+{{- $label := "CSRGO" -}}
+{{- if eq $p.Params.area "dsa" }}{{ $grad = "from-blue-600 via-indigo-600 to-violet-500" }}{{ $label = "dsa.csrgo.com" }}{{ end -}}
+{{- if eq $p.Params.area "tools" }}{{ $grad = "from-purple-600 via-indigo-600 to-fuchsia-500" }}{{ $label = "tools.csrgo.com" }}{{ end -}}
+<div class="relative overflow-hidden bg-gradient-to-br {{ $grad }} {{ .class }}">
+  <div class="absolute -top-10 -right-10 w-48 h-48 rounded-full bg-white/10"></div>
+  <div class="absolute -bottom-16 -left-8 w-56 h-56 rounded-full bg-white/10"></div>
+  <div class="absolute inset-0 opacity-20" style="background-image:radial-gradient(rgba(255,255,255,.6) 1px,transparent 1px);background-size:18px 18px"></div>
+  <div class="relative h-full w-full flex flex-col items-center justify-center text-white p-6 text-center">
+    <div class="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur border border-white/25 flex items-center justify-center mb-3 shadow-lg transition-transform duration-500 group-hover:scale-110">
+      <i data-lucide="{{ $p.Params.icon | default "file-text" }}" class="w-8 h-8"></i>
+    </div>
+    <span class="text-[11px] font-mono font-semibold uppercase tracking-widest text-white/80">{{ $label }}</span>
+  </div>
+</div>
+{{- end -}}

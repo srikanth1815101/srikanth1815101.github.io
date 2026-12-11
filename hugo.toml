@@ -3,14 +3,21 @@ locale = "en-us"
 title = "CSRGO"
 enableEmoji = true
 disableKinds = ["taxonomy", "term"]
+enableGitInfo = false
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
 
 [params]
   siteTagline = "One Door to All Tools & Evolving Ecosystem"
   description = "A unified digital gateway and single door to specialized tools, algorithms, tech blogs, creative experiences, and modern web services."
   author = "CSRGO"
-  googleTagManager = "GTM-W5QBLL9G"
-  googleAnalytics = "G-985YFQTWCK"
-  googleAdsense = "" # Enter your AdSense publisher client ID here (e.g. "ca-pub-XXXXXXXXXXXXXXXX")
+  googleAnalytics = "G-PXZNXG3E2R"
+  googleAdsense = "ca-pub-9413320462078190"
+  # JSON feed published by blog.csrgo.com (layouts/index.json in the blog repo); powers the homepage blog cards.
+  blogFeed = "https://blog.csrgo.com/index.json"
+  blogRSS = "https://blog.csrgo.com/index.xml"
 
 [outputs]
   home = ["HTML", "RSS"]
@@ -26,6 +33,11 @@ disableKinds = ["taxonomy", "term"]
   name = "Home"
   url = "/"
   weight = 1
+
+[[menu.main]]
+  name = "Articles"
+  url = "/articles/"
+  weight = 2
 
 [[menu.main]]
   name = "Tools"
